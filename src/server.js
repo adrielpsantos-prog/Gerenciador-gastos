@@ -1,0 +1,12 @@
+const express = require('express'), cookies = require('cookie-parser'), path = require('path');
+const { router: auth, exigir } = require('./auth');
+const app = express();
+app.disable('x-powered-by');
+app.use(express.json({ limit: '100kb' }), cookies());
+app.use('/api/auth', auth);
+app.use('/api', exigir, require('./categorias'), require('./gastos'), require('./relatorios'), require('./cartoes'), require('./investimentos'), require('./ia'));
+app.use('/api', (req, res) => res.status(404).json({ erro: 'Rota não encontrada.' }));
+app.use(express.static(path.join(__dirname, '..', 'public')));
+app.use(require('./erros'));
+const porta = process.env.PORT || 3000;
+app.listen(porta, () => console.log('Gerenciador de Gastos em http://localhost:' + porta));

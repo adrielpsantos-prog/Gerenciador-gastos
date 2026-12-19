@@ -1,0 +1,16 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "▶ Rodar Gerenciador de Gastos",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/src/server.js",
+      "envFile": "${workspaceFolder}/.env",
+      "console": "integratedTerminal",
+      "preLaunchTask": "Iniciar banco de dados (Docker)",
+      "restart": true,
+      "internalConsoleOptions": "neverOpen"
+    }
+  ]
+}
